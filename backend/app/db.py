@@ -112,5 +112,26 @@ def init_schema() -> None:
               detail TEXT NOT NULL,
               at TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS migration_setting(
+              id INTEGER PRIMARY KEY CHECK(id=1),
+              mode TEXT NOT NULL DEFAULT '保留'
+            );
+            CREATE TABLE IF NOT EXISTS migrations(
+              id INTEGER PRIMARY KEY,
+              client_id INTEGER NOT NULL REFERENCES clients(id),
+              from_pool_id INTEGER NOT NULL REFERENCES pools(id),
+              to_pool_id INTEGER NOT NULL REFERENCES pools(id),
+              from_lease_id INTEGER NOT NULL REFERENCES leases(id),
+              from_ip TEXT NOT NULL,
+              mode TEXT NOT NULL,
+              state TEXT NOT NULL,
+              new_lease_id INTEGER,
+              new_ip TEXT,
+              created_at TEXT NOT NULL,
+              confirmed_at TEXT,
+              note TEXT NOT NULL DEFAULT ''
+            );
             '''
         )
+        # 老库补默认设定，不覆盖用户已选的听法。
+        conn.execute("INSERT OR IGNORE INTO migration_setting(id, mode) VALUES (1, '保留')")

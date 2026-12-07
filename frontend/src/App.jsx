@@ -12,6 +12,7 @@ import Policy from "./pages/Policy";
 import Occupancy from "./pages/Occupancy";
 import Events from "./pages/Events";
 import Verify from "./pages/Verify";
+import Migrate from "./pages/Migrate";
 
 const links = [
   ["/", "网段池"],
@@ -24,6 +25,7 @@ const links = [
   ["/half", "半协商"],
   ["/policy", "脉钉板"],
   ["/occupancy", "占用映"],
+  ["/migrate", "迁址口"],
   ["/events", "脉迹卷"],
   ["/verify", "授占合缝"],
 ];
@@ -58,6 +60,7 @@ export default function App() {
           <Route path="/half" element={<Half />} />
           <Route path="/policy" element={<Policy />} />
           <Route path="/occupancy" element={<Occupancy />} />
+          <Route path="/migrate" element={<Migrate />} />
           <Route path="/events" element={<Events />} />
           <Route path="/verify" element={<Verify />} />
         </Routes>

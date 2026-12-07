@@ -40,6 +40,15 @@ def seed_if_empty() -> None:
             ("10.33.0.10", 1, "aa:33:01:00:00:01", "占用", t0),
         )
         conn.execute(
+            """INSERT INTO leases(id, client_id, pool_id, ip, state, bound_at, t1_at, t2_at, expire_at, xid)
+               VALUES (2,3,2,'10.33.8.12','绑定',?,?,?,?,?)""",
+            (t0, add_seconds(t0, 150), add_seconds(t0, 260), add_seconds(t0, 300), "seed-xid-2"),
+        )
+        conn.execute(
+            "INSERT INTO occupancy(ip, lease_id, client_mac, state, at) VALUES (?,?,?,?,?)",
+            ("10.33.8.12", 2, "bb:33:08:00:00:01", "占用", t0),
+        )
+        conn.execute(
             "INSERT INTO policy(id, lease_sec, t1_ratio, t2_ratio, early_renew, sticky_ip, conflict_probe, stop_grant) VALUES (1,300,0.5,0.875,'是','否','否','否')"
         )
         conn.execute(

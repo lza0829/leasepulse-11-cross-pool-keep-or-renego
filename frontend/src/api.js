@@ -30,5 +30,13 @@ export const api = {
   occupancy: () => req("/占用映"),
   events: () => req("/脉迹卷"),
   verify: () => req("/授占合缝"),
+  migrationMode: () => req("/迁址口/听法"),
+  setMigrationMode: (听法) => req("/迁址口/听法", { method: "POST", body: JSON.stringify({ 听法 }) }),
+  migrations: () => req("/迁址口"),
+  migrateStart: (客户端ID) => req("/迁址口/发起", { method: "POST", body: JSON.stringify({ 客户端ID }) }),
+  migrateConfirm: (ID) => req("/迁址口/确认", { method: "POST", body: JSON.stringify({ ID }) }),
+  migrateAbort: (ID) => req("/迁址口/退回", { method: "POST", body: JSON.stringify({ ID }) }),
+  setPreferred: (客户端ID, 优选池ID) =>
+    req("/客户端签/优选池", { method: "POST", body: JSON.stringify({ 客户端ID, 优选池ID }) }),
   health: () => req("/健康"),
 };

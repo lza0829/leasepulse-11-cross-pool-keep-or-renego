@@ -35,6 +35,14 @@ class IdBody(BaseModel):
     ID: int
 
 
+class ClientBody(BaseModel):
+    客户端ID: int
+
+
+class ModeBody(BaseModel):
+    听法: str
+
+
 @router.get("/网段池")
 def pools():
     return svc.list_pools()
@@ -43,6 +51,19 @@ def pools():
 @router.get("/客户端签")
 def clients():
     return svc.list_clients()
+
+
+class PreferredBody(BaseModel):
+    客户端ID: int
+    优选池ID: int
+
+
+@router.post("/客户端签/优选池")
+def preferred(body: PreferredBody):
+    try:
+        return svc.set_preferred_pool(body.客户端ID, body.优选池ID)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
 
 
 @router.get("/索址单")
@@ -155,3 +176,45 @@ def events():
 @router.get("/授占合缝")
 def verify():
     return svc.verify_snapshot()
+
+
+@router.get("/迁址口/听法")
+def migration_mode_get():
+    return svc.get_migration_mode()
+
+
+@router.post("/迁址口/听法")
+def migration_mode_set(body: ModeBody):
+    try:
+        return svc.set_migration_mode(body.听法)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@router.get("/迁址口")
+def migrations():
+    return svc.list_migrations()
+
+
+@router.post("/迁址口/发起")
+def migrate_start(body: ClientBody):
+    try:
+        return svc.migrate_start(body.客户端ID)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@router.post("/迁址口/确认")
+def migrate_confirm(body: IdBody):
+    try:
+        return svc.migrate_confirm(body.ID)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@router.post("/迁址口/退回")
+def migrate_abort(body: IdBody):
+    try:
+        return svc.migrate_abort(body.ID)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
